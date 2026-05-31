@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>我的作品集 - Hsirjun</title>
+    <title>Hsirjun 作品集</title>
     <style>
         * {
             margin: 0;
@@ -18,6 +18,30 @@
             color: #333;
         }
 
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-logo {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
         .container {
             max-width: 1200px;
             margin: 0 auto;
@@ -27,26 +51,60 @@
         header {
             text-align: center;
             color: white;
-            margin-bottom: 50px;
+            margin-bottom: 60px;
             animation: fadeIn 0.8s ease-in;
         }
 
         header h1 {
-            font-size: 3em;
-            margin-bottom: 10px;
+            font-size: 3.5em;
+            margin-bottom: 15px;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
         }
 
         header p {
-            font-size: 1.2em;
-            opacity: 0.9;
+            font-size: 1.3em;
+            opacity: 0.95;
+            margin-bottom: 10px;
+        }
+
+        .cta-section {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .gallery-section {
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            text-align: center;
+            color: white;
+            font-size: 2.5em;
+            margin-bottom: 50px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
         }
 
         .gallery {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
             gap: 30px;
-            margin-bottom: 50px;
         }
 
         .gallery-item {
@@ -61,6 +119,28 @@
         .gallery-item:hover {
             transform: translateY(-10px);
             box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .media-container {
@@ -97,124 +177,280 @@
             line-height: 1.5;
         }
 
-        .upload-section {
+        .upload-guide {
             background: white;
             padding: 40px;
             border-radius: 12px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            text-align: center;
             margin-bottom: 40px;
         }
 
-        .upload-section h2 {
+        .upload-guide h2 {
             color: #667eea;
             margin-bottom: 20px;
+            font-size: 1.8em;
         }
 
-        .upload-info {
+        .guide-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .step {
+            padding: 20px;
+            background: #f9f9f9;
+            border-left: 4px solid #667eea;
+            border-radius: 4px;
+        }
+
+        .step-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .step h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .step p {
             color: #666;
-            line-height: 1.8;
-            margin-bottom: 20px;
+            font-size: 0.95em;
         }
 
-        .upload-info code {
-            background: #f5f5f5;
+        code {
+            background: #f0f0f0;
             padding: 2px 8px;
             border-radius: 4px;
             font-family: 'Courier New', monospace;
             color: #d32f2f;
         }
 
+        .empty-gallery {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: white;
+            grid-column: 1 / -1;
+        }
+
+        .empty-gallery-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        .empty-gallery h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .empty-gallery p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
         footer {
             text-align: center;
             color: white;
             padding: 30px;
-            margin-top: 50px;
+            margin-top: 80px;
             border-top: 1px solid rgba(255,255,255,0.2);
         }
 
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes slideUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .empty-state {
-            text-align: center;
-            padding: 60px 20px;
+        footer a {
             color: white;
-        }
-
-        .empty-state h3 {
-            font-size: 1.5em;
-            margin-bottom: 15px;
+            text-decoration: underline;
         }
 
         @media (max-width: 768px) {
             header h1 {
-                font-size: 2em;
+                font-size: 2.5em;
+            }
+
+            .section-title {
+                font-size: 1.8em;
             }
 
             .gallery {
                 grid-template-columns: 1fr;
             }
 
-            .upload-section {
-                padding: 20px;
+            .guide-steps {
+                grid-template-columns: 1fr;
             }
         }
     </style>
 </head>
 <body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="navbar-logo">🎨 Hsirjun 作品集</div>
+        </div>
+    </nav>
+
     <div class="container">
         <header>
-            <h1>🎬 我的作品集</h1>
-            <p>视频和图片展示平台</p>
+            <h1>欢迎来到我的作品集</h1>
+            <p>展示我的视频和图片作品</p>
         </header>
 
-        <div class="upload-section">
-            <h2>📤 如何上传作品</h2>
-            <div class="upload-info">
-                <p><strong>图片存放目录:</strong> <code>/images</code></p>
-                <p><strong>视频存放目录:</strong> <code>/videos</code></p>
-                <p>可以通过 GitHub 网页界面直接上传，或者使用 Git 命令行上传文件。</p>
+        <div class="cta-section">
+            <a href="#upload-guide" class="cta-button">📤 了解如何上传</a>
+        </div>
+
+        <!-- Images Gallery -->
+        <div class="gallery-section">
+            <h2 class="section-title">📸 图片作品</h2>
+            <div class="gallery" id="imageGallery">
+                <div class="empty-gallery">
+                    <div class="empty-gallery-icon">🖼️</div>
+                    <h3>还没有图片</h3>
+                    <p>上传你的图片作品来展示吧！</p>
+                </div>
             </div>
         </div>
 
-        <div class="gallery" id="gallery">
-            <div class="empty-state">
-                <h3>👋 欢迎来到我的作品集</h3>
-                <p>开始上传你的视频和图片吧！</p>
-                <p style="margin-top: 20px; font-size: 0.9em;">
-                    📁 在 <code>/images</code> 和 <code>/videos</code> 文件夹中添加你的作品
-                </p>
+        <!-- Videos Gallery -->
+        <div class="gallery-section">
+            <h2 class="section-title">🎬 视频作品</h2>
+            <div class="gallery" id="videoGallery">
+                <div class="empty-gallery">
+                    <div class="empty-gallery-icon">🎥</div>
+                    <h3>还没有视频</h3>
+                    <p>上传你的视频作品来展示吧！</p>
+                </div>
             </div>
         </div>
 
-        <footer>
-            <p>© 2026 Hsirjun 作品集 | 由 GitHub Pages 驱动</p>
-        </footer>
+        <!-- Upload Guide -->
+        <div id="upload-guide" class="upload-guide">
+            <h2>📤 如何上传你的作品</h2>
+            
+            <div class="guide-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>创建文件夹</h3>
+                    <p>在仓库中创建 <code>images</code> 和 <code>videos</code> 文件夹</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>上传文件</h3>
+                    <p>通过 GitHub 网页界面上传你的文件到对应文件夹</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>文件自动显示</h3>
+                    <p>上传后，文件会自动显示在作品集中</p>
+                </div>
+            </div>
+
+            <div style="background: #f0f0f0; padding: 20px; border-radius: 8px; margin-top: 30px;">
+                <h3 style="color: #667eea; margin-bottom: 15px;">📋 支持的文件格式</h3>
+                <p style="margin-bottom: 10px;"><strong>图片:</strong> JPG, PNG, GIF, WebP, SVG</p>
+                <p><strong>视频:</strong> MP4, WebM, MOV</p>
+            </div>
+        </div>
     </div>
 
+    <footer>
+        <p>© 2026 Hsirjun 作品集 | GitHub Pages 托管</p>
+        <p style="margin-top: 10px; font-size: 0.9em;">
+            仓库: <a href="https://github.com/Hsirjun/-" target="_blank">https://github.com/Hsirjun/-</a>
+        </p>
+    </footer>
+
     <script>
-        // 这里可以添加动态加载作品的逻辑
-        // 目前展示静态模板
+        // 加载仓库中的图片和视频
+        async function loadMedia() {
+            try {
+                // GitHub API - 获取 images 文件夹中的文件
+                const imagesResponse = await fetch('https://api.github.com/repos/Hsirjun/-/contents/images');
+                if (imagesResponse.ok) {
+                    const imageFiles = await imagesResponse.json();
+                    if (Array.isArray(imageFiles)) {
+                        displayImages(imageFiles);
+                    }
+                }
+
+                // GitHub API - 获取 videos 文件夹中的文件
+                const videosResponse = await fetch('https://api.github.com/repos/Hsirjun/-/contents/videos');
+                if (videosResponse.ok) {
+                    const videoFiles = await videosResponse.json();
+                    if (Array.isArray(videoFiles)) {
+                        displayVideos(videoFiles);
+                    }
+                }
+            } catch (error) {
+                console.log('加载媒体文件:', error.message);
+            }
+        }
+
+        function displayImages(files) {
+            const gallery = document.getElementById('imageGallery');
+            const imageFiles = files.filter(f => /\.(jpg|jpeg|png|gif|webp|svg)$/i.test(f.name) && f.type === 'file');
+
+            if (imageFiles.length === 0) return;
+
+            gallery.innerHTML = '';
+            imageFiles.forEach(file => {
+                const item = document.createElement('div');
+                item.className = 'gallery-item';
+                item.innerHTML = `
+                    <div class="media-container">
+                        <img src="${file.download_url}" alt="${file.name}" loading="lazy">
+                    </div>
+                    <div class="gallery-info">
+                        <h3>${file.name}</h3>
+                        <p>大小: ${(file.size / 1024).toFixed(2)} KB</p>
+                    </div>
+                `;
+                gallery.appendChild(item);
+            });
+        }
+
+        function displayVideos(files) {
+            const gallery = document.getElementById('videoGallery');
+            const videoFiles = files.filter(f => /\.(mp4|webm|mov)$/i.test(f.name) && f.type === 'file');
+
+            if (videoFiles.length === 0) return;
+
+            gallery.innerHTML = '';
+            videoFiles.forEach(file => {
+                const item = document.createElement('div');
+                item.className = 'gallery-item';
+                item.innerHTML = `
+                    <div class="media-container">
+                        <video controls>
+                            <source src="${file.download_url}" type="video/mp4">
+                            你的浏览器不支持视频标签。
+                        </video>
+                    </div>
+                    <div class="gallery-info">
+                        <h3>${file.name}</h3>
+                        <p>大小: ${(file.size / 1024 / 1024).toFixed(2)} MB</p>
+                    </div>
+                `;
+                gallery.appendChild(item);
+            });
+        }
+
+        // 页面加载时获取媒体文件
+        window.addEventListener('load', loadMedia);
+        // 每30秒刷新一次
+        setInterval(loadMedia, 30000);
     </script>
 </body>
 </html>
